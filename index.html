@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Coin // Expense Tracker</title>
+  <!-- Google Fonts - Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i data-lucide="coins"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Student<span>Coin</span></h1>
+          <p class="subtitle">Smart Campus Budget Engine</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="status-indicator"></span>
+        <span class="status-text" id="engine-status">Engine Online</span>
+      </div>
+    </header>
+
+    <!-- Metrics Row -->
+    <section class="metrics-row" aria-label="Financial Metrics Summary">
+      <!-- Total Allowance Card -->
+      <div class="metric-card card-allowance">
+        <div class="floating-sticker">💰</div>
+        <div class="metric-info">
+          <span class="metric-label">Total Allowance</span>
+          <h2 class="metric-value" id="val-allowance">₹0.00</h2>
+          <span class="metric-desc">Starting Monthly/Weekly Budget</span>
+        </div>
+        <div class="metric-icon">
+          <i data-lucide="wallet"></i>
+        </div>
+      </div>
+
+      <!-- Total Spent Card -->
+      <div class="metric-card card-spent">
+        <div class="metric-info">
+          <span class="metric-label">Total Spent</span>
+          <h2 class="metric-value" id="val-spent">₹0.00</h2>
+          <span class="metric-desc" id="spent-count">0 transactions logged</span>
+        </div>
+        <div class="metric-icon">
+          <i data-lucide="credit-card"></i>
+        </div>
+      </div>
+
+      <!-- Remaining Cash-in-Hand Card -->
+      <div class="metric-card card-remaining" id="card-remaining-wrapper">
+        <div class="metric-info">
+          <span class="metric-label">Remaining Cash-in-Hand</span>
+          <h2 class="metric-value" id="val-remaining">₹0.00</h2>
+          <span class="metric-desc" id="remaining-status">No budget set yet</span>
+        </div>
+        <div class="metric-progress-ring">
+          <svg class="progress-ring" width="68" height="68">
+            <circle class="progress-ring-bg" stroke="#E2E8F0" stroke-width="6" fill="transparent" r="28" cx="34" cy="34" />
+            <circle class="progress-ring-bar" id="progress-ring-bar" stroke="#2962FF" stroke-width="6" fill="transparent" r="28" cx="34" cy="34" />
+          </svg>
+          <div class="progress-text" id="val-percentage">0%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Area: Inputs -->
+      <section class="grid-column column-inputs" aria-label="Budget Configuration">
+        <!-- Configure Allowance Card -->
+        <div class="dashboard-card panel-allowance">
+          <div class="floating-sticker">📝</div>
+          <div class="card-header">
+            <i data-lucide="settings" class="header-icon icon-blue"></i>
+            <h3>Set Starting Allowance</h3>
+          </div>
+          <div class="card-body">
+            <form id="form-allowance" class="minimal-form">
+              <div class="input-group">
+                <label for="input-allowance">Allowance Amount (₹)</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="input-allowance" name="allowance" placeholder="e.g. 5000" min="0" required>
+                </div>
+                <span class="input-help">Set your base monthly or weekly funds.</span>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="check-circle-2"></i> Update Allowance
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Add Expense Card -->
+        <div class="dashboard-card panel-expense">
+          <div class="card-header">
+            <i data-lucide="plus-circle" class="header-icon icon-blue"></i>
+            <h3>Add Expense</h3>
+          </div>
+          <div class="card-body">
+            <form id="form-expense" class="minimal-form">
+              <div class="input-group">
+                <label for="input-desc">Description / Item Name</label>
+                <input type="text" id="input-desc" name="description" placeholder="e.g. Chai & Samosa, Textbooks" required>
+              </div>
+
+              <div class="form-row-2">
+                <div class="input-group">
+                  <label for="input-amount">Amount (₹)</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="input-amount" name="amount" placeholder="0" min="1" required>
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <label for="select-category">Category</label>
+                  <select id="select-category" name="category" required>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="Food & Cafe">🍔 Food & Cafe</option>
+                    <option value="Books & Study Material">📚 Books & Study Material</option>
+                    <option value="Rent & Utilities">🏠 Rent & Utilities</option>
+                    <option value="Entertainment">🎬 Entertainment</option>
+                    <option value="Emergency Cash">🚨 Emergency Cash</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary-outline">
+                <i data-lucide="plus"></i> Add Transaction
+              </button>
+            </form>
+
+            <hr class="card-divider">
+
+            <!-- Quick shortcuts panel -->
+            <div class="quick-shortcuts">
+              <span class="shortcuts-title">Quick-Tap Campus Shortcuts</span>
+              <div class="shortcuts-grid">
+                <button type="button" class="btn-shortcut" data-desc="Chai" data-amount="20" data-cat="Food & Cafe">
+                  <span class="shortcut-emoji">☕</span>
+                  <span class="shortcut-name">Chai</span>
+                  <span class="shortcut-price">₹20</span>
+                </button>
+                <button type="button" class="btn-shortcut" data-desc="Samosa" data-amount="50" data-cat="Food & Cafe">
+                  <span class="shortcut-emoji">🥟</span>
+                  <span class="shortcut-name">Samosa</span>
+                  <span class="shortcut-price">₹50</span>
+                </button>
+                <button type="button" class="btn-shortcut" data-desc="Xerox & Printout" data-amount="30" data-cat="Books & Study Material">
+                  <span class="shortcut-emoji">📄</span>
+                  <span class="shortcut-name">Xerox</span>
+                  <span class="shortcut-price">₹30</span>
+                </button>
+                <button type="button" class="btn-shortcut" data-desc="Auto / Metro Ride" data-amount="80" data-cat="Rent & Utilities">
+                  <span class="shortcut-emoji">🚇</span>
+                  <span class="shortcut-name">Metro/Auto</span>
+                  <span class="shortcut-price">₹80</span>
+                </button>
+                <button type="button" class="btn-shortcut" data-desc="Cineplex Ticket" data-amount="250" data-cat="Entertainment">
+                  <span class="shortcut-emoji">🎬</span>
+                  <span class="shortcut-name">Cineplex</span>
+                  <span class="shortcut-price">₹250</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Area: Logs & Advice -->
+      <section class="grid-column column-logs-advice" aria-label="Transactions and Insights">
+        <!-- Recent Transactions Log Card -->
+        <div class="dashboard-card panel-transactions">
+          <div class="card-header">
+            <div class="header-title-area">
+              <i data-lucide="list-ordered" class="header-icon icon-blue"></i>
+              <h3>Recent Transactions Log</h3>
+            </div>
+            <span class="badge" id="badge-txn-count">0 Trans.</span>
+          </div>
+          <div class="card-body no-padding">
+            <div class="table-responsive">
+              <table class="transactions-table">
+                <thead>
+                  <tr>
+                    <th>Item Details</th>
+                    <th>Category</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-list">
+                  <!-- Dynamic content injected here -->
+                  <tr class="empty-state-row">
+                    <td colspan="4" class="empty-state">
+                      <div class="empty-state-icon">
+                        <i data-lucide="receipt"></i>
+                      </div>
+                      <p>No transactions logged yet. Add an expense or tap a shortcut above!</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Student Advice Panel Card -->
+        <div class="dashboard-card panel-advice">
+          <div class="card-header">
+            <i data-lucide="sparkles" class="header-icon icon-amber"></i>
+            <h3>Smart Student Advice Panel <span class="title-sticker">💡</span></h3>
+          </div>
+          <div class="card-body">
+            <!-- Dynamic Advice Box -->
+            <div class="advice-box" id="advice-box">
+              <div class="advice-icon" id="advice-icon">
+                <i data-lucide="info"></i>
+              </div>
+              <div class="advice-content">
+                <span class="advice-title" id="advice-title">Budget Status</span>
+                <p class="advice-text" id="advice-text">Configure your starting allowance budget to initialize the real-time AI student adviser.</p>
+              </div>
+            </div>
+
+            <!-- Spending Insights Visual Breakdown -->
+            <div class="insights-section">
+              <h4 class="insights-title">Category Distribution & Limits</h4>
+              <div class="insights-list" id="insights-list">
+                <!-- Category 1 -->
+                <div class="category-insight-item">
+                  <div class="insight-meta">
+                    <span class="cat-label"><span class="color-dot dot-food"></span> Food & Cafe</span>
+                    <span class="cat-val" id="pct-food">0% (₹0)</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar bar-food" id="bar-food" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="category-insight-item">
+                  <div class="insight-meta">
+                    <span class="cat-label"><span class="color-dot dot-study"></span> Books & Study Material</span>
+                    <span class="cat-val" id="pct-study">0% (₹0)</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar bar-study" id="bar-study" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="category-insight-item">
+                  <div class="insight-meta">
+                    <span class="cat-label"><span class="color-dot dot-rent"></span> Rent & Utilities</span>
+                    <span class="cat-val" id="pct-rent">0% (₹0)</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar bar-rent" id="bar-rent" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="category-insight-item">
+                  <div class="insight-meta">
+                    <span class="cat-label"><span class="color-dot dot-entertainment"></span> Entertainment</span>
+                    <span class="cat-val" id="pct-entertainment">0% (₹0)</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar bar-entertainment" id="bar-entertainment" style="width: 0%"></div>
+                  </div>
+                  <span class="cat-limit-info" id="ent-limit-info">Limit Alert: Soft Warning triggers at 35% of total spend.</span>
+                </div>
+
+                <!-- Category 5 -->
+                <div class="category-insight-item">
+                  <div class="insight-meta">
+                    <span class="cat-label"><span class="color-dot dot-emergency"></span> Emergency Cash</span>
+                    <span class="cat-val" id="pct-emergency">0% (₹0)</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar bar-emergency" id="bar-emergency" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Student Coin Inc. // Engineered for High-Calculated Campus Living.</p>
+    </footer>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
